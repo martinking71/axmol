@@ -48,6 +48,10 @@ THE SOFTWARE.
 
 #include <string>
 
+#if !defined(_WIN32)
+#    include <arpa/inet.h>  // htonl (not pulled in transitively on Emscripten)
+#endif
+
 #include "2d/ParticleBatchNode.h"
 #include "renderer/TextureAtlas.h"
 #include "base/ZipUtils.h"

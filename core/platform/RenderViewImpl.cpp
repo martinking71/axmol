@@ -651,8 +651,10 @@ bool RenderViewImpl::initWithRect(std::string_view viewName, const ax::Rect& rec
     glfwSetCursorPosCallback(_mainWindow, GLFWEventHandler::onGLFWMouseMoveCallBack);
 #if defined(__EMSCRIPTEN__)
     // clang-format off
+    // Don't test any-hover: iPhones and iPads can report it. iPads usually claim a Mac user agent; real Macs have no touch points.
     _isTouchDevice = !!EM_ASM_INT(
-        return window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-hover: hover)').matches;
+        var iPad = /Macintosh|iPad/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+        return window.matchMedia('(pointer: coarse)').matches || iPad;
     );
     const auto maxTouchPoints = EM_ASM_INT(
         return navigator.maxTouchPoints;
